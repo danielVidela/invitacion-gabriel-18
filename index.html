@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080610">
+
+  <title>Gabriel cumple 18 | Estás invitado</title>
+
+  <meta name="description"
+        content="Una noche, una historia y 18 años para celebrar. Estás invitado a los 18 de Gabriel.">
+
+  <!-- VISTA PREVIA PARA WHATSAPP Y REDES -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Gabriel cumple 18 | Estás invitado">
+  <meta property="og:description"
+        content="Una noche, una historia y 18 años para celebrar. ¡Confirmá tu asistencia!">
+  <meta property="og:image"
+        content="https://raw.githubusercontent.com/danielVidela/tirada-18-a-os-de-Gabi-/main/sesion/IMG_9439.JPG">
+  <meta property="og:image:alt" content="Gabriel - Sus 18 años">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="667">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gabriel cumple 18">
+  <meta name="twitter:description"
+        content="Estás invitado. ¡Confirmá tu asistencia!">
+  <meta name="twitter:image"
+        content="https://raw.githubusercontent.com/danielVidela/tirada-18-a-os-de-Gabi-/main/sesion/IMG_9439.JPG">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <div class="noise"></div>
+
+  <!-- NAVEGACIÓN -->
+  <header class="topbar">
+    <a class="brand" href="#inicio">G<span>//</span>18</a>
+    <span class="topbar-note">UNA FECHA · UN RECUERDO</span>
+  </header>
+
+
+  <main>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+
+      <div class="hero-photo"></div>
+      <div class="hero-photo hero-photo-next" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+
+      <div class="hero-content">
+
+        <p class="eyebrow">
+          <span></span> ESTÁS INVITADO
+        </p>
+
+        <p class="hero-kicker">LOS 18 DE</p>
+
+        <h1 aria-label="Gabriel">
+  <span id="hero-title">GABRIEL</span><span class="hero-period">.</span>
+</h1>
+
+        <div class="hero-bottom">
+
+          <div>
+            <p>
+              Una noche, una historia<br>
+              y 18 años para celebrar.
+            </p>
+
+            <a class="button button-primary hero-cta"
+               href="#confirmar">
+              CONFIRMÁ TU ASISTENCIA
+              <span>↘</span>
+            </a>
+          </div>
+
+          <a class="round-link"
+             href="#evento"
+             aria-label="Descubrir la invitación">
+            ↓
+          </a>
+
+        </div>
+
+        <div class="hero-number">18</div>
+
+      </div>
+
+      <div class="hero-index">GABRIEL — 18 AÑOS</div>
+
+    </section>
+
+
+    <!-- INTRODUCCIÓN -->
+    <section class="intro section-wrap">
+
+      <p class="eyebrow">UN MOMENTO ESPECIAL</p>
+
+      <h2>
+        Hay momentos que<br>
+        <span>merecen celebrarse.</span>
+      </h2>
+
+      <p class="intro-copy">
+        Quiero compartir con vos una noche muy especial.
+        Me encantaría que seas parte de este recuerdo.
+      </p>
+
+    </section>
+
+
+    <!-- DATOS DEL EVENTO -->
+    <section class="event section-wrap" id="evento">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">01 / EL ENCUENTRO</p>
+
+        <h2>
+          Nos vemos<br>
+          <span>para celebrar.</span>
+        </h2>
+
+      </div>
+
+      <div class="event-panel">
+
+        <div class="event-item">
+
+          <span class="event-icon">01</span>
+
+          <div>
+            <small>CUÁNDO</small>
+            <strong id="event-date">Fecha a confirmar</strong>
+            <p id="event-time">Horario a confirmar</p>
+          </div>
+
+        </div>
+
+        <div class="event-line"></div>
+
+        <div class="event-item">
+
+          <span class="event-icon">02</span>
+
+          <div>
+            <small>DÓNDE</small>
+            <strong id="event-place">Lugar a confirmar</strong>
+            <p id="event-address">
+              La dirección se publicará próximamente.
+            </p>
+          </div>
+
+        </div>
+
+        <a class="button button-outline is-hidden"
+           id="maps-link"
+           href="#"
+           target="_blank"
+           rel="noopener">
+          CÓMO LLEGAR <span>↗</span>
+        </a>
+
+        <!-- MAPA GOOGLE -->
+        <div class="map-frame is-hidden" id="map-frame-wrap">
+
+          <iframe
+            id="map-frame"
+            title="Ubicación del festejo"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <p class="pending-note" id="event-pending">
+          Muy pronto vas a tener todos los detalles.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="countdown-section">
+
+      <div class="section-wrap countdown-inner">
+
+        <p class="eyebrow">LA CUENTA REGRESIVA</p>
+
+        <h2>
+          Falta cada vez <span>menos.</span>
+        </h2>
+
+        <div class="countdown is-hidden" id="countdown">
+
+          <div>
+            <strong id="days">00</strong>
+            <small>DÍAS</small>
+          </div>
+
+          <div>
+            <strong id="hours">00</strong>
+            <small>HORAS</small>
+          </div>
+
+          <div>
+            <strong id="minutes">00</strong>
+            <small>MIN</small>
+          </div>
+
+          <div>
+            <strong id="seconds">00</strong>
+            <small>SEG</small>
+          </div>
+
+        </div>
+
+        <p class="pending-note" id="countdown-pending">
+          La cuenta regresiva aparecerá cuando definamos la fecha.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- GALERÍA -->
+    <section class="gallery section-wrap">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">02 / ANTES DE LA GRAN NOCHE</p>
+
+        <h2>
+          Un adelanto<br>
+          <span>de la historia.</span>
+        </h2>
+
+        <p class="section-copy">
+          Algunas imágenes de la sesión que acompaña
+          esta etapa tan especial.
+        </p>
+
+      </div>
+
+      <div class="photo-grid">
+
+        <figure class="photo photo-tall">
+
+          <img
+            src="https://raw.githubusercontent.com/danielVidela/tirada-18-a-os-de-Gabi-/main/sesion/IMG_9430.JPG"
+            alt="Gabriel - Fotografía 1"
+            loading="lazy">
+
+          <figcaption>GABRIEL / 01</figcaption>
+
+        </figure>
+
+        <figure class="photo">
+
+          <img
+            src="https://raw.githubusercontent.com/danielVidela/tirada-18-a-os-de-Gabi-/main/sesion/IMG_9439.JPG"
+            alt="Gabriel - Fotografía 2"
+            loading="lazy">
+
+          <figcaption>GABRIEL / 02</figcaption>
+
+        </figure>
+
+        <figure class="photo">
+
+          <img
+            src="https://raw.githubusercontent.com/danielVidela/tirada-18-a-os-de-Gabi-/main/sesion/IMG_9499.JPG"
+            alt="Gabriel - Fotografía 3"
+            loading="lazy">
+
+          <figcaption>GABRIEL / 03</figcaption>
+
+        </figure>
+
+      </div>
+
+      <a class="button button-light"
+         id="gallery-link"
+         href="https://danielvidela.github.io/tirada-18-a-os-de-Gabi-/sesion.html"
+         target="_blank"
+         rel="noopener">
+
+        VER TODA LA SESIÓN <span>↗</span>
+
+      </a>
+
+    </section>
+
+
+    <!-- REGALO -->
+    <section class="gift section-wrap" id="regalo">
+
+      <p class="eyebrow">03 / UN DETALLE</p>
+
+      <h2>
+        Tu presencia<br>
+        <span>es el mejor regalo.</span>
+      </h2>
+
+      <p class="section-copy">
+        Pero si además querés hacerme un regalo,
+        podés colaborar con un aporte para esta nueva etapa.
+      </p>
+
+      <div class="gift-card is-hidden" id="gift-card">
+
+        <div>
+          <small>ALIAS PARA REGALAR</small>
+          <strong id="gift-alias"></strong>
+        </div>
+
+        <button class="copy-button"
+                id="copy-alias"
+                type="button">
+
+          COPIAR ALIAS <span>⧉</span>
+
+        </button>
+
+        <p class="copy-feedback"
+           id="copy-feedback"
+           aria-live="polite">
+        </p>
+
+      </div>
+
+      <p class="pending-note" id="gift-pending">
+        La opción de regalo se habilitará cuando esté definido el alias.
+      </p>
+
+    </section>
+
+
+    <!-- CONFIRMACIÓN -->
+   
+    <!-- CONFIRMACIÓN -->
+    <section class="rsvp section-wrap" id="confirmar">
+
+      <p class="eyebrow">04 / CONFIRMACIÓN</p>
+
+      <h2>
+        ¿Contamos<br>
+        <span>con vos?</span>
+      </h2>
+
+      <p class="section-copy">
+        Tu presencia hará que esta noche sea todavía
+        más especial. Confirmá por vos y tu grupo.
+      </p>
+
+      <div class="rsvp-card" id="rsvp-card">
+
+        <div class="rsvp-card-heading">
+
+          <span class="form-number">G / 18</span>
+
+          <div>
+            <h3>Confirmá tu asistencia</h3>
+            <p>Completá los datos de tu grupo.</p>
+          </div>
+
+        </div>
+
+        <form id="rsvp-form"
+              method="POST"
+              target="submit-frame">
+
+          <!-- Protección antispam -->
+          <div class="honeypot" aria-hidden="true">
+            <label>
+              No completar
+              <input type="text"
+                     name="website"
+                     tabindex="-1"
+                     autocomplete="off">
+            </label>
+          </div>
+
+          <!-- NOMBRE -->
+          <div class="form-group">
+
+            <label for="nombre">
+              Nombre y apellido <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Tu nombre completo"
+              maxlength="120"
+              autocomplete="name"
+              required>
+
+          </div>
+
+          <!-- TELÉFONO -->
+          <div class="form-group">
+
+            <label for="telefono">
+              Teléfono de contacto
+              <small>Opcional</small>
+            </label>
+
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              placeholder="Tu número de teléfono"
+              maxlength="40"
+              autocomplete="tel">
+
+          </div>
+
+          <!-- ASISTENCIA -->
+          <div class="form-group">
+
+            <label for="asistencia">
+              ¿Vas a asistir? <span>*</span>
+            </label>
+
+            <select
+              id="asistencia"
+              name="asistencia"
+              required>
+
+              <option value="">Seleccioná una opción</option>
+              <option value="Si">¡Sí, ahí estaré!</option>
+              <option value="No">No voy a poder asistir</option>
+
+            </select>
+
+          </div>
+
+          <!-- DATOS DEL GRUPO -->
+          <div id="attendance-details" class="is-hidden">
+
+            <div class="form-group">
+
+              <label for="cantidad">
+                ¿Cuántas personas asistirán en total?
+              </label>
+
+              <input
+                type="number"
+                id="cantidad"
+                name="cantidad"
+                min="1"
+                max="30"
+                value="1">
+
+              <small class="field-help">
+                Incluite a vos en el número total.
+              </small>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="acompanantes">
+                Nombre de los acompañantes
+              </label>
+
+              <textarea
+                id="acompanantes"
+                name="acompanantes"
+                rows="3"
+                maxlength="1000"
+                placeholder="Escribí los nombres de quienes te acompañarán..."></textarea>
+
+              <small class="field-help">
+                Si asistís solo, podés dejarlo vacío.
+              </small>
+
+            </div>
+
+          </div>
+
+          <!-- OBSERVACIONES -->
+          <div class="form-group">
+
+            <label for="observaciones">
+              Mensaje adicional
+              <small>Opcional</small>
+            </label>
+
+            <textarea
+              id="observaciones"
+              name="observaciones"
+              rows="3"
+              maxlength="500"
+              placeholder="¿Querés dejarnos algún comentario?"></textarea>
+
+          </div>
+
+          <!-- BOTÓN -->
+          <button
+            type="submit"
+            class="button button-primary submit-rsvp"
+            id="submit-rsvp">
+
+            CONFIRMAR ASISTENCIA
+            <span>↗</span>
+
+          </button>
+
+          <!-- RESPUESTA -->
+          <div
+            id="rsvp-feedback"
+            class="rsvp-feedback"
+            role="status"
+            aria-live="polite">
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- IFRAME OCULTO PARA ENVIAR SIN SALIR DE LA INVITACIÓN -->
+      <iframe
+        name="submit-frame"
+        id="submit-frame"
+        class="submit-frame"
+        title="Procesamiento de confirmación">
+      </iframe>
+
+    </section>
+
+  </main>
+
+
+  <!-- PIE -->
+  <footer class="footer">
+
+    <p class="footer-mark">G<span>//</span>18</p>
+
+    <p>Una noche para recordar.</p>
+
+    <small>GABRIEL · SUS 18 AÑOS</small>
+
+  </footer>
+
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
