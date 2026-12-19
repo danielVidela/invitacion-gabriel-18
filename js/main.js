@@ -3,12 +3,7 @@
 
   const data = window.INVITACION || {};
   const $ = (id) => document.getElementById(id);
-
-  /*
-  ========================================
-  CONFIGURACIÓN GENERAL
-  ========================================
-  */
+  const appUrl = data.appUrl || "https://danielvidela.github.io/invitacion-gabriel-18/";
 
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -32,7 +27,6 @@
   if (firstPhoto && nextPhoto && !reduceMotion) {
     let photoIndex = 0;
 
-    // Precargar fotografías.
     heroPhotos.forEach((url) => {
       const img = new Image();
       img.src = url;
@@ -41,18 +35,13 @@
     window.setInterval(() => {
       photoIndex = (photoIndex + 1) % heroPhotos.length;
 
-      nextPhoto.style.backgroundImage =
-        `url("${heroPhotos[photoIndex]}")`;
-
+      nextPhoto.style.backgroundImage = `url("${heroPhotos[photoIndex]}")`;
       nextPhoto.classList.add("is-active");
 
       window.setTimeout(() => {
-        firstPhoto.style.backgroundImage =
-          `url("${heroPhotos[photoIndex]}")`;
-
+        firstPhoto.style.backgroundImage = `url("${heroPhotos[photoIndex]}")`;
         nextPhoto.classList.remove("is-active");
       }, 1600);
-
     }, 5500);
   }
 
@@ -105,54 +94,58 @@
   ========================================
   */
 
-  if (data.fecha) {
-    // Evitar errores de zona horaria con fechas YYYY-MM-DD.
-    const dateParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.fecha);
+  const parseEventDate = () => {
+    if (!data.fecha) return null;
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(data.fecha).trim());
+    if (!match) return null;
 
-    const date = dateParts
-      ? new Date(
-          Number(dateParts[1]),
-          Number(dateParts[2]) - 1,
-          Number(dateParts[3])
-        )
-      : new Date(data.fecha);
+    return {
+      year: Number(match[1]),
+      month: Number(match[2]),
+      day: Number(match[3]),
+      dateObj: new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    };
+  };
 
-    if (!Number.isNaN(date.getTime())) {
-      $("event-date").textContent =
-        new Intl.DateTimeFormat("es-AR", {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(date);
+  const parsedDate = parseEventDate();
 
-      $("countdown").classList.remove("is-hidden");
-      $("countdown-pending").classList.add("is-hidden");
+  if (parsedDate && !Number.isNaN(parsedDate.dateObj.getTime())) {
+    const formattedDate = new Intl.DateTimeFormat("es-AR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(parsedDate.dateObj);
 
-      const updateCountdown = () => {
-        const diff = date.getTime() - Date.now();
+    if ($("event-date")) $("event-date").textContent = formattedDate;
+    if ($("countdown")) $("countdown").classList.remove("is-hidden");
+    if ($("countdown-pending")) $("countdown-pending").classList.add("is-hidden");
 
-        if (diff <= 0) {
-          $("countdown").innerHTML =
-            "<p>¡Llegó el gran día!</p>";
-          return;
-        }
+    const updateCountdown = () => {
+      const diff = parsedDate.dateObj.getTime() - Date.now();
+      const countdownEl = $("countdown");
+      if (!countdownEl) return;
 
-        const values = {
-          days: Math.floor(diff / 86400000),
-          hours: Math.floor((diff / 3600000) % 24),
-          minutes: Math.floor((diff / 60000) % 60),
-          seconds: Math.floor((diff / 1000) % 60)
-        };
+      if (diff <= 0) {
+        countdownEl.innerHTML = "<p>¡Llegó el gran día!</p>";
+        return;
+      }
 
-        Object.entries(values).forEach(([id, value]) => {
-          $(id).textContent = String(value).padStart(2, "0");
-        });
+      const values = {
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor((diff / 3600000) % 24),
+        minutes: Math.floor((diff / 60000) % 60),
+        seconds: Math.floor((diff / 1000) % 60)
       };
 
-      updateCountdown();
-      window.setInterval(updateCountdown, 1000);
-    }
+      Object.entries(values).forEach(([id, value]) => {
+        const el = $(id);
+        if (el) el.textContent = String(value).padStart(2, "0");
+      });
+    };
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
   }
 
   /*
@@ -161,70 +154,208 @@
   ========================================
   */
 
-  if (data.horaTexto) {
-    $("event-time").textContent = data.horaTexto;
-  }
+  if (data.horaTexto && $("event-time")) $("event-time").textContent = data.horaTexto;
+  if (data.lugar && $("event-place")) $("event-place").textContent = data.lugar;
+  if (data.direccion && $("event-address")) $("event-address").textContent = data.direccion;
 
-  if (data.lugar) {
-    $("event-place").textContent = data.lugar;
-  }
-
-  if (data.direccion) {
-    $("event-address").textContent = data.direccion;
-  }
-
-  if (data.lugar || data.direccion || data.horaTexto) {
+  if ((data.lugar || data.direccion || data.horaTexto) && $("event-pending")) {
     $("event-pending").classList.add("is-hidden");
   }
 
-  /*
-  ========================================
-  GOOGLE MAPS
-  ========================================
-  */
-
-  if (data.mapsUrl) {
+  if (data.mapsUrl && $("maps-link")) {
     $("maps-link").href = data.mapsUrl;
     $("maps-link").classList.remove("is-hidden");
   }
 
-  if (data.mapsEmbedUrl) {
-    $("map-frame").src = data.mapsEmbedUrl;
-    $("map-frame-wrap").classList.remove("is-hidden");
+  if (data.mapsEmbedUrl && $("map-frame")) {
+    $("map-frame").src = data.mapsEmbedUrl.trim();
+    if ($("map-frame-wrap")) $("map-frame-wrap").classList.remove("is-hidden");
+  }
+
+  if (data.aliasRegalo && $("gift-alias")) {
+    $("gift-alias").textContent = data.aliasRegalo;
+    if ($("gift-card")) $("gift-card").classList.remove("is-hidden");
+    if ($("gift-pending")) $("gift-pending").classList.add("is-hidden");
+
+    if ($("copy-alias")) {
+      $("copy-alias").addEventListener("click", async () => {
+        const feedback = $("copy-feedback");
+        try {
+          await navigator.clipboard.writeText(data.aliasRegalo);
+          if (feedback) feedback.textContent = "¡Alias copiado!";
+        } catch (err) {
+          if (feedback) {
+            feedback.textContent = "No se pudo copiar automáticamente. Seleccioná el alias y copialo.";
+          }
+        }
+      });
+    }
+  }
+
+  if (data.albumUrl && $("gallery-link")) {
+    $("gallery-link").href = data.albumUrl;
   }
 
   /*
   ========================================
-  ALIAS PARA REGALOS
+  GOOGLE CALENDAR & .ICS + MODAL INVASIVO
   ========================================
   */
 
-  if (data.aliasRegalo) {
-    $("gift-alias").textContent = data.aliasRegalo;
-    $("gift-card").classList.remove("is-hidden");
-    $("gift-pending").classList.add("is-hidden");
+  const getEventRange = () => {
+    const base = parsedDate || { year: 2027, month: 2, day: 6 };
+    const startDate = new Date(base.year, base.month - 1, base.day);
+    const endDate = new Date(base.year, base.month - 1, base.day + 1);
 
-    $("copy-alias").addEventListener("click", async () => {
-      const feedback = $("copy-feedback");
+    const fmt = (d) =>
+      `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
 
-      try {
-        await navigator.clipboard.writeText(data.aliasRegalo);
-        feedback.textContent = "¡Alias copiado!";
-      } catch (error) {
-        feedback.textContent =
-          "No se pudo copiar automáticamente. Seleccioná el alias y copialo.";
-      }
+    return {
+      startCompact: `${fmt(startDate)}T210000`,
+      endCompact: `${fmt(endDate)}T050000`,
+      startIsoLocal: `${fmt(startDate)}T210000`,
+      endIsoLocal: `${fmt(endDate)}T050000`
+    };
+  };
+
+  const getLocationText = () =>
+    [data.lugar, data.direccion].filter(Boolean).join(" - ");
+
+  const getEventDescription = () => [
+    "¡Estás invitado a celebrar los 18 años de Gabriel!",
+    data.horaTexto ? `Horario: ${data.horaTexto}` : "",
+    data.mapsUrl ? `Cómo llegar: ${data.mapsUrl}` : "",
+    `Tarjeta / App oficial: ${appUrl}`
+  ].filter(Boolean).join("\n");
+
+  const crearEnlaceCalendar = () => {
+    const range = getEventRange();
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: "Cumpleaños de 18 de Gabriel 🎉",
+      dates: `${range.startCompact}/${range.endCompact}`,
+      ctz: "America/Argentina/Mendoza",
+      details: getEventDescription(),
+      location: getLocationText()
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  };
+
+  const descargarIcs = () => {
+    const range = getEventRange();
+    const escapeIcs = (str) =>
+      String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+
+    const now = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Gabriel 18//Invitacion//ES",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:gabriel-18-${range.startCompact}@danielvidela.github.io`,
+      `DTSTAMP:${now}`,
+      `DTSTART;TZID=America/Argentina/Mendoza:${range.startIsoLocal}`,
+      `DTEND;TZID=America/Argentina/Mendoza:${range.endIsoLocal}`,
+      `SUMMARY:${escapeIcs("Cumpleaños de 18 de Gabriel 🎉")}`,
+      `LOCATION:${escapeIcs(getLocationText())}`,
+      `DESCRIPTION:${escapeIcs(getEventDescription())}`,
+      `URL:${appUrl}`,
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Mañana son los 18 de Gabriel",
+      "TRIGGER:-P1D",
+      "END:VALARM",
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:En 2 horas empiezan los 18 de Gabriel",
+      "TRIGGER:-PT2H",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([lines], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "cumpleanos-18-gabriel.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  };
+
+  const abrirModalCalendario = () => {
+    const modal = $("calendar-modal");
+    if (!modal) return;
+
+    const whenEl = $("modal-event-when");
+    const whereEl = $("modal-event-where");
+    const gcalEl = $("modal-gcal-link");
+    const checkEl = $("modal-agenda-check");
+    const closeBtn = $("modal-close-btn");
+
+    if (whenEl) {
+      whenEl.textContent = data.horaTexto || "Sábado 6 de febrero de 2027 · 21:00 a 05:00 hs";
+    }
+    if (whereEl) {
+      whereEl.textContent = getLocationText() || "Quinta Fernández";
+    }
+    if (gcalEl) {
+      const url = crearEnlaceCalendar();
+      if (url) gcalEl.href = url;
+    }
+
+    if (checkEl) checkEl.checked = false;
+    if (closeBtn) closeBtn.disabled = true;
+
+    modal.classList.remove("is-hidden");
+    document.body.classList.add("modal-open");
+  };
+
+  const cerrarModalCalendario = () => {
+    const modal = $("calendar-modal");
+    if (!modal) return;
+    modal.classList.add("is-hidden");
+    document.body.classList.remove("modal-open");
+  };
+
+  const modalCheck = $("modal-agenda-check");
+  const modalCloseBtn = $("modal-close-btn");
+  const modalIcsBtn = $("modal-ics-btn");
+  const modalGcalLink = $("modal-gcal-link");
+
+  if (modalCheck && modalCloseBtn) {
+    modalCheck.addEventListener("change", () => {
+      modalCloseBtn.disabled = !modalCheck.checked;
     });
   }
 
-  /*
-  ========================================
-  ÁLBUM DE FOTOGRAFÍAS
-  ========================================
-  */
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener("click", () => {
+      if (!modalCloseBtn.disabled) cerrarModalCalendario();
+    });
+  }
 
-  if (data.albumUrl) {
-    $("gallery-link").href = data.albumUrl;
+  if (modalIcsBtn) {
+    modalIcsBtn.addEventListener("click", () => {
+      descargarIcs();
+      if (modalCheck) modalCheck.checked = true;
+      if (modalCloseBtn) modalCloseBtn.disabled = false;
+    });
+  }
+
+  if (modalGcalLink) {
+    modalGcalLink.addEventListener("click", () => {
+      if (modalCheck) modalCheck.checked = true;
+      if (modalCloseBtn) modalCloseBtn.disabled = false;
+    });
   }
 
   /*
@@ -234,7 +365,6 @@
   */
 
   const form = $("rsvp-form");
-
   if (!form) return;
 
   const attendance = $("asistencia");
@@ -242,10 +372,7 @@
   const quantity = $("cantidad");
   const submitButton = $("submit-rsvp");
   const feedback = $("rsvp-feedback");
-
-  const card =
-    $("rsvp-card") || form.closest(".rsvp-card");
-
+  const card = $("rsvp-card") || form.closest(".rsvp-card");
   const iframe = $("submit-frame");
 
   let responseTimer = null;
@@ -258,34 +385,17 @@
     form.action = data.appsScriptUrl;
   }
 
-  /*
-  ========================================
-  VALIDACIÓN VISUAL
-  ========================================
-  */
-
   const validateField = (field) => {
     if (!field) return;
-
     const group = field.closest(".form-group");
     if (!group) return;
-
     const isRequired = !field.disabled && field.required;
-
-    const isValid =
-      isRequired &&
-      field.value.trim() !== "" &&
-      field.checkValidity();
-
+    const isValid = isRequired && field.value.trim() !== "" && field.checkValidity();
     group.classList.toggle("is-valid", isValid);
   };
 
   const refreshValidation = () => {
-    [
-      $("nombre"),
-      $("asistencia"),
-      $("cantidad")
-    ].forEach(validateField);
+    [$("nombre"), $("asistencia"), $("cantidad")].forEach(validateField);
   };
 
   [
@@ -297,22 +407,13 @@
     $("observaciones")
   ].forEach((field) => {
     if (!field) return;
-
     field.addEventListener("input", () => validateField(field));
     field.addEventListener("change", () => validateField(field));
   });
 
-  /*
-  ========================================
-  ACOMPAÑANTES
-  ========================================
-  */
-
   const updateAttendance = () => {
     const attending = attendance.value === "Si";
-
     details.classList.toggle("is-hidden", !attending);
-
     quantity.disabled = !attending;
     quantity.required = attending;
 
@@ -327,78 +428,11 @@
   attendance.addEventListener("change", updateAttendance);
   updateAttendance();
 
-  /*
-  ========================================
-  RESTAURAR BOTÓN
-  ========================================
-  */
-
   const restoreButton = () => {
     submitButton.disabled = false;
     submitButton.innerHTML = originalButtonHTML;
-
-    if (card) {
-      card.classList.remove("is-sending");
-    }
+    if (card) card.classList.remove("is-sending");
   };
-
-  /*
-  ========================================
-  CREAR ENLACE GOOGLE CALENDAR
-  ========================================
-  */
-
-  const crearEnlaceCalendar = () => {
-    if (!data.fecha) return null;
-
-    const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.fecha);
-
-    if (!partes) return null;
-
-    const anio = Number(partes[1]);
-    const mes = Number(partes[2]);
-    const dia = Number(partes[3]);
-
-    const fechaInicio = new Date(anio, mes - 1, dia);
-    const fechaFin = new Date(anio, mes - 1, dia + 1);
-
-    const formatoFecha = (fecha) => {
-      const a = fecha.getFullYear();
-      const m = String(fecha.getMonth() + 1).padStart(2, "0");
-      const d = String(fecha.getDate()).padStart(2, "0");
-
-      return `${a}${m}${d}`;
-    };
-
-    const inicio = `${formatoFecha(fechaInicio)}T210000`;
-    const fin = `${formatoFecha(fechaFin)}T050000`;
-
-    const ubicacion = [
-      data.lugar,
-      data.direccion
-    ].filter(Boolean).join(", ");
-
-    const parametros = new URLSearchParams({
-      action: "TEMPLATE",
-      text: "Cumpleaños de 18 de Gabriel 🎉",
-      dates: `${inicio}/${fin}`,
-      ctz: "America/Argentina/Mendoza",
-      details:
-        "¡Estás invitado a celebrar los 18 años de Gabriel! ¡Te esperamos!",
-      location: ubicacion
-    });
-
-    return (
-      "https://calendar.google.com/calendar/render?" +
-      parametros.toString()
-    );
-  };
-
-  /*
-  ========================================
-  MOSTRAR RESULTADO
-  ========================================
-  */
 
   const mostrarExito = () => {
     if (respuestaResuelta) return;
@@ -408,9 +442,7 @@
     clearTimeout(responseTimer);
     restoreButton();
 
-    if (card) {
-      card.classList.add("is-success");
-    }
+    if (card) card.classList.add("is-success");
 
     feedback.className = "rsvp-feedback success";
     feedback.replaceChildren();
@@ -425,23 +457,21 @@
     feedback.append(mensaje, descripcion);
 
     const calendarUrl = crearEnlaceCalendar();
-
     if (calendarUrl) {
       const enlace = document.createElement("a");
-
       enlace.href = calendarUrl;
       enlace.target = "_blank";
       enlace.rel = "noopener noreferrer";
       enlace.className = "calendar-link";
-      enlace.textContent =
-        "📅 Agregar cumpleaños a Google Calendar";
-
+      enlace.textContent = "📅 Agregar cumpleaños a Google Calendar";
       feedback.appendChild(enlace);
     }
 
     form.reset();
     updateAttendance();
     refreshValidation();
+
+    abrirModalCalendario();
   };
 
   const mostrarError = (texto) => {
@@ -454,24 +484,15 @@
 
     feedback.className = "rsvp-feedback error";
     feedback.textContent =
-      texto ||
-      "No pudimos registrar tu respuesta. Por favor, intentá nuevamente.";
+      texto || "No pudimos registrar tu respuesta. Por favor, intentá nuevamente.";
   };
-
-  /*
-  ========================================
-  ENVIAR FORMULARIO
-  ========================================
-  */
 
   form.addEventListener("submit", (event) => {
     if (!data.appsScriptUrl) {
       event.preventDefault();
-
       feedback.className = "rsvp-feedback error";
       feedback.textContent =
         "El formulario todavía no está configurado. Intentá más tarde.";
-
       return;
     }
 
@@ -496,7 +517,6 @@
     submitButton.textContent = "ENVIANDO CONFIRMACIÓN...";
 
     clearTimeout(responseTimer);
-
     responseTimer = window.setTimeout(() => {
       mostrarError(
         "No pudimos verificar la respuesta. Revisá tu conexión e intentá nuevamente."
@@ -504,35 +524,18 @@
     }, 35000);
   });
 
-  /*
-  ========================================
-  RESPALDO POR CARGA DEL IFRAME
-  ========================================
-  */
-
   if (iframe) {
     iframe.addEventListener("load", () => {
       if (!esperandoRespuesta || respuestaResuelta) return;
-
       window.setTimeout(() => {
-        if (esperandoRespuesta && !respuestaResuelta) {
-          mostrarExito();
-        }
+        if (esperandoRespuesta && !respuestaResuelta) mostrarExito();
       }, 600);
     });
   }
 
-  /*
-  ========================================
-  RESPUESTA DE GOOGLE APPS SCRIPT
-  ========================================
-  */
-
   window.addEventListener("message", (event) => {
     if (!esperandoRespuesta || respuestaResuelta) return;
-    if (!event.data || event.data.type !== "gabriel-rsvp") {
-      return;
-    }
+    if (!event.data || event.data.type !== "gabriel-rsvp") return;
 
     if (event.data.status === "success") {
       mostrarExito();
@@ -541,5 +544,4 @@
 
     mostrarError(event.data.message);
   });
-
 })();

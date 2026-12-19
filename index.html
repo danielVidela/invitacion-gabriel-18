@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -68,8 +67,8 @@
         <p class="hero-kicker">LOS 18 DE</p>
 
         <h1 aria-label="Gabriel">
-  <span id="hero-title">GABRIEL</span><span class="hero-period">.</span>
-</h1>
+          <span id="hero-title">GABRIEL</span><span class="hero-period">.</span>
+        </h1>
 
         <div class="hero-bottom">
 
@@ -353,8 +352,6 @@
 
 
     <!-- CONFIRMACIÓN -->
-   
-    <!-- CONFIRMACIÓN -->
     <section class="rsvp section-wrap" id="confirmar">
 
       <p class="eyebrow">04 / CONFIRMACIÓN</p>
@@ -560,6 +557,78 @@
     <small>GABRIEL · SUS 18 AÑOS</small>
 
   </footer>
+
+
+  <!-- MODAL INVASIVO GOOGLE CALENDAR -->
+  <div class="calendar-modal is-hidden"
+       id="calendar-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="calendar-modal-title">
+
+    <div class="calendar-modal-backdrop" id="calendar-modal-backdrop"></div>
+
+    <div class="calendar-modal-card">
+
+      <div class="calendar-modal-badge">PASO OBLIGATORIO · NO TE LO PIERDAS</div>
+
+      <h3 id="calendar-modal-title">¡Agendá los 18 de Gabriel ahora!</h3>
+
+      <p class="calendar-modal-subtitle">
+        Tu confirmación ya quedó guardada. Sumá el evento a tu calendario para tener
+        <strong>fecha, horario, ubicación y recordatorio anticipado</strong>.
+      </p>
+
+      <div class="calendar-modal-meta">
+        <div>
+          <small>FECHA Y HORARIO</small>
+          <strong id="modal-event-when">Sábado 6 de febrero de 2027 · 21:00 a 05:00 hs</strong>
+        </div>
+        <div>
+          <small>LUGAR</small>
+          <strong id="modal-event-where">Quinta Fernández</strong>
+        </div>
+        <div>
+          <small>ACCESO RÁPIDO</small>
+          <a href="https://danielvidela.github.io/invitacion-gabriel-18/"
+             target="_blank"
+             rel="noopener noreferrer">
+            danielvidela.github.io/invitacion-gabriel-18 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="calendar-modal-actions">
+        <a class="calendar-btn-primary"
+           id="modal-gcal-link"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          📅 AGREGAR A GOOGLE CALENDAR
+        </a>
+
+        <button type="button"
+                class="calendar-btn-secondary"
+                id="modal-ics-btn">
+          ⏰ DESCARGAR .ICS (CON ALARMA 24H Y 2H ANTES)
+        </button>
+      </div>
+
+      <label class="calendar-modal-confirm">
+        <input type="checkbox" id="modal-agenda-check">
+        <span>Ya agendé la fecha en mi calendario</span>
+      </label>
+
+      <button type="button"
+              class="calendar-modal-close"
+              id="modal-close-btn"
+              disabled>
+        Continuar sin agendar (cerrar)
+      </button>
+
+    </div>
+
+  </div>
 
 
   <script src="js/config.js"></script>
