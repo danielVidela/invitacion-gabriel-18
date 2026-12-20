@@ -813,7 +813,7 @@
       ctx.textAlign = "left";
       ctx.fillStyle = "#00f5ff";
       ctx.font = "bold 30px Arial";
-      ctx.fillText("RESPONSABLE", 110, 395);
+ctx.fillText("INVITADO", 110, 395);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "38px Arial";
