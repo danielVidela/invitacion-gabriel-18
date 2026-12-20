@@ -2,6 +2,87 @@
 (() => {
   "use strict";
 
+  // =========================================
+  // PRELOADER G18 — DABRE DIGITAL
+  // =========================================
+
+  const iniciarPreloader = () => {
+    const preloader = document.getElementById("preloader");
+    const barra = document.getElementById("preloader-progress");
+    const porcentaje = document.getElementById("preloader-percent");
+    const estado = document.getElementById("preloader-status");
+
+    if (!preloader || !barra || !porcentaje || !estado) return;
+
+    const tiempoInicio = Date.now();
+    const duracionMinima = 5000;
+    const fotos = [
+      ...document.querySelectorAll(".photo-grid img")
+    ].map(img => img.src);
+
+    const fotosPortada = [
+      "https://raw.githubusercontent.com/danielVidela/tirada-18-a-os-de-Gabi-/main/sesion/IMG_9439.JPG",
+      "https://raw.githubusercontent.com/danielVidela/tirada-18-a-os-de-Gabi-/main/sesion/IMG_9499.JPG",
+      "imagenes/portada/1.jpeg",
+      "imagenes/portada/2.jpeg",
+      "imagenes/portada/3.jpeg",
+      "imagenes/portada/4.jpeg"
+    ];
+
+    const todasLasFotos = [...new Set([...fotos, ...fotosPortada])];
+
+    const cargarImagen = src => new Promise(resolve => {
+      const img = new Image();
+      img.onload = resolve;
+      img.onerror = resolve;
+      img.src = src;
+    });
+
+    estado.textContent = "CARGANDO EXPERIENCIA...";
+
+    let progreso = 0;
+
+    const actualizar = valor => {
+      progreso = Math.max(progreso, Math.min(100, valor));
+      barra.style.width = `${progreso}%`;
+      porcentaje.textContent = `${Math.round(progreso)}%`;
+    };
+
+    const carga = Promise.all(todasLasFotos.map(cargarImagen));
+
+    const animacion = window.setInterval(() => {
+      if (progreso < 90) actualizar(progreso + 2);
+    }, 100);
+
+    carga.then(async () => {
+      estado.textContent = "OPTIMIZANDO EXPERIENCIA...";
+      actualizar(100);
+
+      const tiempoRestante = Math.max(
+        0,
+        duracionMinima - (Date.now() - tiempoInicio)
+      );
+
+      await new Promise(resolve => setTimeout(resolve, tiempoRestante));
+
+      window.clearInterval(animacion);
+      estado.textContent = "EXPERIENCIA LISTA";
+
+      preloader.classList.add("preloader-hidden");
+
+      window.setTimeout(() => {
+        preloader.remove();
+      }, 1100);
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarPreloader);
+  } else {
+    iniciarPreloader();
+  }
+
+
   const data = window.INVITACION || {};
   const $ = (id) => document.getElementById(id);
   const appUrl = data.appUrl || "https://danielvidela.github.io/invitacion-gabriel-18/";
